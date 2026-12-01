@@ -579,11 +579,8 @@ def _contract(edges: list, select: list) -> list:
     """
     Contract edges of a graph.
 
-    Contraction removes selected edges from a graph
-    and merges nodes reachable by such edges together.
-
-    Because contraction is used alongside edge deletion,
-    the contracted edges are expected to be removed from the edgelist beforehand.
+    Contraction merges nodes reachable by selected edges.
+    The selected edges are expected to be removed from the edgelist beforehand.
 
     Returns a new list and preserves the order of edges.
 
