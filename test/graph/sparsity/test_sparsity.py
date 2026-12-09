@@ -380,13 +380,13 @@ def test_is_kl_tight(graph, K, L, algorithm):
 
 @pytest.mark.parametrize("graph, K, L", [[Graph.from_int(32766), 4, 10]])
 @pytest.mark.parametrize("algorithm", is_kl_sparse_algorithms_sparsity_all_kl)
-def test_is_kl_tight_4_10(graph, K, L, algorithm):
+def test_is_kl_tight_not_extended(graph, K, L, algorithm):
     assert nx.number_of_selfloops(graph) == 0
     assert sparsity.is_kl_tight(graph_class(graph), K, L, algorithm=algorithm)
 
 
 @pytest.mark.parametrize("graph, K, L", [[Graph.from_int(32766), 4, 10]])
-def test_is_not_kl_tight_flow_4_10(graph, K, L):
+def test_is_not_kl_tight_extended(graph, K, L):
     assert nx.number_of_selfloops(graph) == 0
     assert not sparsity.is_kl_tight(graph_class(graph), K, L, algorithm="flow")
 
