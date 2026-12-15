@@ -39,7 +39,7 @@ def test_vertex_and_edge_lists():
         [(chr(i + 67), i + 1) for i in range(3)] + [(i, i + 1) for i in range(3)]
     )
     assert set(general.vertex_list(G)) == {"C", 1, "D", 2, "E", 3, 0}
-    assert set(general.edge_list(G)) == {
+    assert set(general.edge_list(G, as_tuples=True)) == {
         ("C", 1),
         (1, 0),
         (1, 2),
