@@ -129,6 +129,8 @@ def edge_list(graph: nx.Graph, as_tuples: bool = False) -> list[Edge]:
 
     >>> G = Graph([['c', 1], [2, 'a']]) # incomparable vertices
     >>> edge_list(G)
+    [['c', 1], [2, 'a']]
+    >>> edge_list(G, as_tuples=True)
     [('c', 1), (2, 'a')]
     """
     try:
@@ -140,7 +142,7 @@ def edge_list(graph: nx.Graph, as_tuples: bool = False) -> list[Edge]:
         if as_tuples:
             return [tuple(e) for e in graph.edges]
         else:
-            return list(graph.edges)
+            return [list(e) for e in graph.edges]
 
 
 def vertex_list(graph: nx.Graph) -> list[Vertex]:
